@@ -148,7 +148,7 @@ def main():
             else:
                 print("Seda numbrit pole praeguses valikus. Proovi uuesti.")
         except ValueError:
-            print("Vigane sisend. Sisesta number, 'järgmine' või 'lõpeta'.")
+            print("Vigane sisend. Sisesta number, 'järgmine', 'eelmine' või 'lõpeta'.")
 
 if __name__ == "__main__":
     main()
