@@ -119,10 +119,19 @@ def main():
             print(f"[{jarjekorranumber}] {nimi} — sobivus: {protsent}%")
             praegune_valik[jarjekorranumber] = üksus['retsept']
 
-        valik = input("\nSisesta retsepti NUMBER, 'järgmine' uute kuvamiseks või 'lõpeta': ").strip().lower()
+        valik = input("\nSisesta retsepti NUMBER, 'järgmine', 'eelmine' või 'lõpeta': ").strip().lower()
 
         if valik == 'järgmine':
-            kuvatud_indeks += vastete_arv
+            if kuvatud_indeks + vastete_arv < len(sobilikud_retseptid):
+                kuvatud_indeks += vastete_arv
+            else:
+                print("Oled juba viimasel lehel.")
+            continue
+        elif valik == 'eelmine':
+            if kuvatud_indeks > 0:
+                kuvatud_indeks = max(0, kuvatud_indeks - vastete_arv)
+            else:
+                print("Oled juba esimesel lehel.")
             continue
         elif valik == 'lõpeta':
             break
