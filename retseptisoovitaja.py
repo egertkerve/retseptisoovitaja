@@ -13,6 +13,7 @@ KÄIVITAMINE:
 """
 
 import json
+from graafiline_liides import kuva_retsept
 
 def loe_retseptid(failinimi):
     
@@ -52,39 +53,33 @@ def sobivad_retseptid(retseptid, toiduained):
         koostisosad = retsept.get('koostisosad')
         sobivad = 0
         kasutaja_sobivad = 0
+        olemasolevad = []
+        puuduvad = []
         for koostisosa_rida in koostisosad:
             koostisosa = koostisosa_rida.split('–')[0].strip().lower()
             if koostisosa in toiduained:
                 sobivad += 1
                 kasutaja_sobivad += 1
+                olemasolevad.append(koostisosa_rida)
+
             elif koostisosa in alati_olemas:
                 sobivad += 1
+                olemasolevad.append(koostisosa_rida)
+
+            else:
+                puuduvad.append(koostisosa_rida)
     
         sobivusprotsent = round(sobivad / len(koostisosad) * 100, 1)
         if kasutaja_sobivad > 0:
             sobilikud_retseptid.append({
                 'retsept': retsept,
-                'protsent': sobivusprotsent
+                'protsent': sobivusprotsent,
+                'olemasolevad': olemasolevad,
+                'puuduvad': puuduvad
             })
         
     sobilikud_retseptid.sort(key=leia_protsent, reverse=True)
     return sobilikud_retseptid
-
-def kuva_retsept(valitud_retsept):
-    """Kuvab valitud retsepti koostisosad ja valmistusjuhendi."""
-    print("\n" + "="*40)
-    print(f" RETSEPT: {valitud_retsept['nimi'].upper()} ")
-    print("="*40)
-    print("\nKoostisosad:")
-    for koostisosa in valitud_retsept['koostisosad']:
-        print(f" - {koostisosa}")
-        
-    print("\nValmistusjuhend:")
-    for samm_nr, samm in enumerate(valitud_retsept['juhend'], 1):
-        print(f" {samm_nr}. {samm}")
-    print("="*40 + "\n")
-
-
 
 def main():
     """Programmi põhitöövoog: sisend, arvutus, sorteerimine ja kuvamine."""
@@ -117,7 +112,7 @@ def main():
             protsent = üksus['protsent']
             
             print(f"[{jarjekorranumber}] {nimi} — sobivus: {protsent}%")
-            praegune_valik[jarjekorranumber] = üksus['retsept']
+            praegune_valik[jarjekorranumber] = üksus
 
         valik = input("\nSisesta retsepti NUMBER, 'järgmine', 'eelmine' või 'lõpeta': ").strip().lower()
 
