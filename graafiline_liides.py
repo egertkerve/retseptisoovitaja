@@ -1,105 +1,80 @@
-
 import tkinter as tk
 
+taust = "#f4f7f2"
+tekst = "#263b2d"
+roheline = "#38734b"
 
 def kuva_retsept(valitud_retsept):
     retsept = valitud_retsept['retsept']
 
-    aken = tk.Tk()
-    aken.title("Nutikas retseptiraamat")
-
-    laius = 650
-    korgus = 650
-
-    x = (aken.winfo_screenwidth() - laius) // 2
-    y = (aken.winfo_screenheight() - korgus) // 2
-
-    aken.geometry(f"{laius}x{korgus}+{x}+{y}")
-
-    aken.lift()
-    aken.attributes("-topmost", True)
-    aken.after(500, lambda: aken.attributes("-topmost", False))
-    aken.focus_force()
+    aken = tk.Toplevel()
+    aken.title(retsept['nimi'])
+    aken.geometry("500x500")
+    aken.configure(bg=taust)
 
     tk.Label(
         aken,
         text=retsept['nimi'],
-        font=("Arial", 20, "bold")
-    ).pack(pady=10)
+        font=("Arial", 18, "bold"),
+        bg=taust,
+        fg=tekst,
+    ).pack(pady=15)
 
     tk.Label(
         aken,
         text=f"Sobivus: {valitud_retsept['protsent']}%",
-        font=("Arial", 14),
-        fg="green"
-    ).pack(pady=5)
+        font=("Arial", 12, "bold"),
+        fg="white",
+        bg=roheline,
+    ).pack()
 
-    tk.Button(
+    tk.Label(
         aken,
-        text="Tagasi retseptide nimekirja",
-        command=aken.destroy,
-        font=("Arial", 11)
-    ).pack(side=tk.BOTTOM, pady=10)
-
-    tekstiraam = tk.Frame(aken)
-    tekstiraam.pack(
-        fill=tk.BOTH, expand=True, padx=15, pady=10
-    )
-
-    kerimisriba = tk.Scrollbar(tekstiraam)
-    kerimisriba.pack(side=tk.RIGHT, fill=tk.Y)
-
-    tekst = tk.Text(
-        tekstiraam,
-        font=("Arial", 12),
-        wrap=tk.WORD,
-        yscrollcommand=kerimisriba.set,
-        padx=10,
-        pady=10
-    )
-
-    tekst.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
-
-    kerimisriba.config(command=tekst.yview)
-
-    tekst.tag_config("roheline", foreground="green")
-    tekst.tag_config("punane", foreground="red")
-    tekst.tag_config("pealkiri", font=("Arial", 13, "bold"))
-
-    tekst.insert(
-        tk.END,
-        "Olemasolevad koostisosad:\n",
-        "pealkiri"
-    )
+        text="Olemasolevad koostisosad:",
+        font=("Arial", 12, "bold"),
+        bg=taust,
+        fg=tekst,
+    ).pack(anchor="w", padx=20, pady=(20, 5))
 
     for koostisosa in valitud_retsept['olemasolevad']:
-        tekst.insert(tk.END, f"+ {koostisosa}\n", "roheline")
+        tk.Label(
+            aken,
+            text="✓ " + koostisosa,
+            bg=taust,
+            fg=tekst,
+        ).pack(anchor="w", padx=30)
 
-    tekst.insert(
-        tk.END,
-        "\nPuuduvad koostisosad:\n",
-        "pealkiri"
-    )
+    tk.Label(
+        aken,
+        text="Puuduvad koostisosad:",
+        font=("Arial", 12, "bold"),
+        bg=taust,
+        fg=tekst,
+    ).pack(anchor="w", padx=20, pady=(15, 5))
 
-    if len(valitud_retsept['puuduvad']) == 0:
-        tekst.insert(
-            tk.END,
-            "Kõik koostisosad on olemas!\n",
-            "roheline"
-        )
-    else:
-        for koostisosa in valitud_retsept['puuduvad']:
-            tekst.insert(tk.END, f"- {koostisosa}\n", "punane")
+    for koostisosa in valitud_retsept['puuduvad']:
+        tk.Label(
+            aken,
+            text="• " + koostisosa,
+            bg=taust,
+            fg=tekst,
+        ).pack(anchor="w", padx=30)
 
-    tekst.insert(
-        tk.END,
-        "\nValmistamisjuhend:\n",
-        "pealkiri"
-    )
+    tk.Label(
+        aken,
+        text="Valmistamine:",
+        font=("Arial", 12, "bold"),
+        bg=taust,
+        fg=tekst,
+    ).pack(anchor="w", padx=20, pady=(15, 5))
 
-    for samm_nr, samm in enumerate(retsept['juhend'], 1):
-        tekst.insert(tk.END, f"{samm_nr}. {samm}\n")
+    valmistamine = retsept['juhend']
 
-    tekst.config(state=tk.DISABLED)
-
-    aken.mainloop()
+    for samm in valmistamine:
+        tk.Label(
+            aken,
+            text=samm,
+            bg=taust,
+            fg=tekst,
+            font=("Arial", 10)
+        ).pack(anchor="w", padx=30, pady=3)
