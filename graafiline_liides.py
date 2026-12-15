@@ -9,7 +9,7 @@ def kuva_retsept(valitud_retsept):
 
     aken = tk.Toplevel()
     aken.title(retsept['nimi'])
-    aken.geometry("500x500")
+    aken.geometry("700x700")
     aken.configure(bg=taust)
 
     tk.Label(
@@ -71,10 +71,12 @@ def kuva_retsept(valitud_retsept):
     valmistamine = retsept['juhend']
 
     for samm in valmistamine:
-        tk.Label(
+        tk.Message(
             aken,
             text=samm,
+            width=650,
             bg=taust,
             fg=tekst,
-            font=("Arial", 10)
-        ).pack(anchor="w", padx=30, pady=3)
+            font=("Arial", 10),
+            justify="left"
+        ).pack(anchor="w", padx=20, pady=5)
